@@ -23,7 +23,7 @@
     {
       "id": "combo-f-main",
       "type": "text",
-      "text": "2. StartStep(Original,i)\n退原Trace／FX／CMC／Task，建立两门关闭的新资源。\nBuildSourceBindingRange(Main,End)→校验启用点→ConfigureOriginalMontageNotifies→Ready。\n原Snapshot固定实例／位置／速率→InitializeStepMotion→CMC BeginMontageActionMotion与原完成观察。\n早到事实／非零起播分别按名核原快照；Required失败清Task并正式End。",
+      "text": "2. StartStep(Original,i)\n服务器复核余额和属性。校验位移范围与通知，失败则拒绝。\n归还原段资源，建立新段，配置通知并激活 Task。\n原实例快照给出位置与速率，CMC 接受位移后建立超时保护。\n原段仍有效时，权威再核余额并扣费一次。纠正补播跳过扣费。",
       "x": 530,
       "y": 250,
       "width": 450,
@@ -63,7 +63,7 @@
     {
       "id": "combo-f-end",
       "type": "text",
-      "text": "6. 原动作取消／自然收尾\n合格移动意图 → CancelMontageActionMotionForMovement → 退原资源并结束 GA。\n原生 GA Cancel → Task 清理；PlayerCombo 不接回 native OnCancelled 重入 Cancel。\n无请求：原 BlendOut 认证末段；Task Completed → ReleaseMontageActionMotion(Completed) 有限 drain。\nCMC AfterMovement 消费末贡献 → 原 Handle 完成；两事实齐全才自然结束。权威 End 到达立即归还原预测资源。",
+      "text": "6. 取消、混出与自然结束\n合格移动取消位移，释放原段与 GA。\n自然混出后若 Ended 报中断，核对原段并取消旧能力，保留接管者。\n正常完成时 Task 归还原位移，CMC 在移动更新后确认末次贡献。两者齐备才自然结束。\n权威结束时退还原预测资源。",
       "x": 0,
       "y": 700,
       "width": 450,
@@ -103,7 +103,7 @@
     {
       "id": "combo-f-hit-normal",
       "type": "text",
-      "text": "正常命中\n显式无GE且Shared关闭→合法Cue数据，跳过Apply。\n必需GE每命中新Spec，快照当时攻击力及Buff。\n返回GE选择倍率模式→写DamageMultiplier；绝对模式→写Damage；削韧独立写PoiseDamage。\nASC Apply→GE／Execution／HealthSet。\n合法CueTag→ExecuteGameplayCue；免疫／拒绝仍保碰撞Cue。\n原动作继续等窗口或自然结束。",
+      "text": "正常命中\n每次命中建立新 Spec，按 GE 选择倍率或绝对伤害，另写削韧。\n有奖励时订阅目标生命变化，再应用即时 GE，返回后退订。\n应用成功且同一 Context 的生命实减，攻击者 ASC 得一次奖励。\n无 GE 跳过结算。免疫或拒绝仍可触发已配置的碰撞 Cue。\n原动作继续。",
       "x": 2180,
       "y": 700,
       "width": 540,
